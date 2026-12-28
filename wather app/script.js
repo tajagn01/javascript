@@ -1,12 +1,16 @@
 const form = document.getElementById('search-form');
 const cityInput = document.getElementById('city-input');
 const weatherInfo = document.getElementById('weather-info');
-const API_KEY = '2fd93913159ca115fa7e89d3f24a7878';
+const API_KEY = window.WEATHER_API_KEY || '';
 
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
   const city = cityInput.value.trim();
   if (!city) return;
+  if (!API_KEY) {
+    weatherInfo.textContent = 'Configure a local weather API key before searching.';
+    return;
+  }
 
   weatherInfo.textContent = 'Loading...';
 
